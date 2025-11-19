@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10301c5b28dcff546980b75da6b42d7c, type: 3}
+  m_Name: TestMap2Settings
+  m_EditorClassIdentifier: 
+  mapSize: 20
+  scalePercent: 3.4
+  depth: 0.02
+  offsetX: 8.45
+  offsetZ: 2.88
+  generate: 0
+  autoGenerate: 0
+  lodCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  heightMassFrequency: 0.46
+  heightMassAmplitude: 6.02
+  octaves:
+  - noiseFrequency: 43.1
+    noiseAmplitude: 8.47
+    noiseScale: 0
+  - noiseFrequency: 11.48
+    noiseAmplitude: 7.1
+    noiseScale: 0
+  - noiseFrequency: 2.92
+    noiseAmplitude: 51.4
+    noiseScale: 0
