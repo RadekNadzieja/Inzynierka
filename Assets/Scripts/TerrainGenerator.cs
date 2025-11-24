@@ -11,6 +11,11 @@ public class TerrainGenerator : MonoBehaviour
     private MeshGenerator meshGenerator;
     [SerializeField]
     private BiomeManager biomeManager;
+
+    [SerializeField]
+    private int mapSizePower = 4;
+    [SerializeField]
+    private float distanceBetweeenVertices = 0.2f;
     
 
     private void Awake()
@@ -25,9 +30,10 @@ public class TerrainGenerator : MonoBehaviour
         }
     }
 
+    // temp
     private void Start()
     {
-        meshGenerator.GenerateChunkParameters(4, 0.2f);
+        meshGenerator.GenerateChunkParameters(mapSizePower, distanceBetweeenVertices);
         meshGenerator.ApplyMapSettings();
 
         biomeManager.GenerateRandomBiomes(meshGenerator.GetMapCorner());

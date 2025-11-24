@@ -5,20 +5,20 @@ using UnityEngine;
 public class MeshGenerator : MonoBehaviour
 {
     public List<ChunkData> Chunks;
-    public List<GameObject> chunkGameObjects;
+    public List<GameObject> ChunkGameObjects;
     
     [SerializeField]
     private GameObject chunkPrefab;
     [SerializeField]
     private MapSettings mapSettings;
     
-    private int _totalLoDs;
-    private Vector3 _farthestPoint;
+    private int totalLoDs;
+    private Vector3 farthestPoint;
 
     private void Awake()
     {
         Chunks = new List<ChunkData>();
-        chunkGameObjects = new List<GameObject>();
+        ChunkGameObjects = new List<GameObject>();
     }
     
     // temp
@@ -58,9 +58,9 @@ public class MeshGenerator : MonoBehaviour
     {
         for (int i = 0; i < Chunks.Count; i++)
         {
-            chunkGameObjects[i].transform.SetParent(transform);
-            chunkGameObjects[i].transform.localPosition = Chunks[i].Position;
-            chunkGameObjects[i].GetComponent<MeshRenderer>().enabled = true;
+            ChunkGameObjects[i].transform.SetParent(transform);
+            ChunkGameObjects[i].transform.localPosition = Chunks[i].Position;
+            ChunkGameObjects[i].GetComponent<MeshRenderer>().enabled = true;
         }
     }
     
@@ -69,7 +69,7 @@ public class MeshGenerator : MonoBehaviour
         foreach (var c in Chunks)
         {
             var newChunkGo = Instantiate(chunkPrefab, transform.position, Quaternion.identity);
-            chunkGameObjects.Add(newChunkGo);
+            ChunkGameObjects.Add(newChunkGo);
         }
     }
     
@@ -77,9 +77,9 @@ public class MeshGenerator : MonoBehaviour
     {
         var mapRadius = mapSettings.mapSize;
         
-        _farthestPoint = new Vector3((int)Math.Pow(2, sizePower) * distanceBetweenVertices * (mapRadius - 1), 0,
+        farthestPoint = new Vector3((int)Math.Pow(2, sizePower) * distanceBetweenVertices * (mapRadius - 1), 0,
             (int)Math.Pow(2, sizePower) * distanceBetweenVertices * (mapRadius - 1));
-        _totalLoDs = sizePower;
+        totalLoDs = sizePower;
 
         for (int y = 1 - mapRadius; y < mapRadius; y++)
         {
@@ -106,12 +106,12 @@ public class MeshGenerator : MonoBehaviour
     {
         for (int chunkIndex = 0; chunkIndex < Chunks.Count; chunkIndex++)
         {
-            Mesh mesh = chunkGameObjects[chunkIndex].GetComponent<MeshFilter>().mesh;
+            Mesh mesh = ChunkGameObjects[chunkIndex].GetComponent<MeshFilter>().mesh;
             
-            var inverseLerp = Mathf.InverseLerp(0, Vector3.Distance(Vector3.zero, _farthestPoint),
+            var inverseLerp = Mathf.InverseLerp(0, Vector3.Distance(Vector3.zero, farthestPoint),
                 Vector3.Distance(Vector3.zero, Chunks[chunkIndex].Position));
             var evalutaion = mapSettings.lodCurve.Evaluate(inverseLerp);
-            var levelAssignment = Mathf.Clamp(Mathf.RoundToInt(evalutaion * (_totalLoDs - 1)), 0, _totalLoDs - 1);
+            var levelAssignment = Mathf.Clamp(Mathf.RoundToInt(evalutaion * (totalLoDs - 1)), 0, totalLoDs - 1);
             
             mesh.Clear();
             mesh.vertices = Chunks[chunkIndex].Vertices;
@@ -178,37 +178,37 @@ public class MeshGenerator : MonoBehaviour
 
 public class ChunkData
 {
-    private Vector3 _position;
-    public Vector3 Position => _position;
+    private Vector3 position;
+    public Vector3 Position => position;
     
-    private Vector3[] _vertices;
-    public Vector3[] Vertices => _vertices;
+    private Vector3[] vertices;
+    public Vector3[] Vertices => vertices;
     
-    private Color[] _colors;
-    public Color[] Colors => _colors;
+    private Color[] colors;
+    public Color[] Colors => colors;
     
-    private List<int[]> _triangles;
-    public List<int[]> Triangles => _triangles;
+    private List<int[]> triangles;
+    public List<int[]> Triangles => triangles;
 
     public void SetValues(Vector3[] vertices, List<int[]> triangles, Vector3 position)
     {
-        _vertices = vertices;
-        _triangles = triangles;
-        _position = position;
+        this.vertices = vertices;
+        this.triangles = triangles;
+        this.position = position;
     }
 
     public void SetColors(Color[] colors)
     {
-        _colors = colors;
+        this.colors = colors;
     }
 
     public void SetVertexHeight(int vertexIndex, float height)
     {
-        _vertices[vertexIndex].y = height;
+        vertices[vertexIndex].y = height;
     }
 
     public void ModifyVertexHeight(int vertexIndex, float heightModifier)
     {
-        _vertices[vertexIndex].y += heightModifier;
+        vertices[vertexIndex].y += heightModifier;
     }
 }

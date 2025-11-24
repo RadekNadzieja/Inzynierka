@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10301c5b28dcff546980b75da6b42d7c, type: 3}
   m_Name: TestMapSettings
   m_EditorClassIdentifier: 
-  mapSize: 100
+  mapSize: 40
   scalePercent: 5.23
   depth: 0.04
   offsetX: 30.8
